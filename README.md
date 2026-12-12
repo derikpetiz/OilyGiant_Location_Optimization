@@ -1,5 +1,7 @@
 # 🛢️ Projeto de Otimização de Margem de Lucro: Seleção de Regiões para Poços de Petróleo (OilyGiant)
 
+> **Result:** Linear Regression + 1,000 bootstrap resamples over 200 wells: best region expected profit US$4.54M with 2.30% risk of loss on a US$100M budget.
+
 ---
 
 ## 📌 1. Apresentação e Contexto de Negócio
@@ -71,3 +73,8 @@ Para simular o cenário real de exploração (onde 500 poços são mapeados e os
 3. **Importância da Simulação Preditiva:** Embora a Região 1 possua a menor média populacional bruta, a acurácia quase perfeita do seu modelo de Regressão Linear (RMSE ~0,89) permite filtrar com precisão máxima os poços mais rentáveis.
 
 💡 **Recomendação Final:** Investimento e perfuração concentrados na **REGIÃO 1**.
+
+## Limitations
+- Estimates depend on price and reserve assumptions in the dataset; bootstrap quantifies sampling risk, not market risk.
+
+
