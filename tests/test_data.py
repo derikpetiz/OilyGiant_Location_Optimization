@@ -22,4 +22,11 @@ def test_geo_data_schema_and_values(filename):
         assert row["id"]
         for column in ("f0", "f1", "f2", "product"):
             float(row[column])
-        assert float(row["product"]) > 0
+        assert float(row["product"]) >= 0  # zero-volume wells exist in the data
+
+
+@pytest.mark.parametrize("filename", ["geo_data_0.csv", "geo_data_1.csv", "geo_data_2.csv"])
+def test_geo_data_has_positive_product_values(filename):
+    with (ROOT / filename).open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert any(float(row["product"]) > 0 for row in rows)
