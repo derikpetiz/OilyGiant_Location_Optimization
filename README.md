@@ -103,3 +103,11 @@ Embora a Região 1 possua o menor volume médio bruto por poço, seus dados apre
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Derik_Petiz-blue.svg)](https://www.linkedin.com/in/derikpetiz)
 [![GitHub](https://img.shields.io/badge/GitHub-derikpetiz-black.svg)](https://github.com/derikpetiz)
+
+
+---
+
+## 🔁 Reprodutibilidade, seeds e testes
+
+- **Seed verificada no código do notebook:** a divisão treino/validação usa `train_test_split(..., random_state=12345)`; no bootstrap, cada reamostragem usa `random_state=state` no laço de estados, o que torna a sequência de 1.000 reamostragens reproduzível com as versões fixadas em `requirements.txt`. (Observação honesta: um comentário em markdown do notebook menciona `random_state=42`, mas o valor efetivamente executado no código é `12345` — a lógica do notebook não foi alterada.)
+- **Testes automatizados:** `pytest` valida o schema dos três arquivos `geo_data_*.csv` (colunas `id, f0, f1, f2, product`, valores numéricos, `product >= 0` — há poços com volume zero — e presença de valores positivos); o CI roda a suíte a cada push/PR.
